@@ -1,0 +1,776 @@
+{
+	"info": {
+		"_postman_id": "arabic-dict-meilisearch-api",
+		"name": "Arabic Dictionary Meilisearch API",
+		"description": "Complete API collection for the Arabic Dictionary powered by Meilisearch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3001",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				}
+			}
+		},
+		{
+			"name": "Get API Stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/stats",
+					"host": ["{{base_url}}"],
+					"path": ["api", "stats"]
+				}
+			}
+		},
+		{
+			"name": "Search Words",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/search?q=مرحبا&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "مرحبا",
+							"description": "Search query (Arabic or English)"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						},
+						{
+							"key": "filter",
+							"value": "",
+							"description": "Optional filter (e.g., root = 'رحب')",
+							"disabled": true
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Search Words (English)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/search?q=hello&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "hello"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Get All Words",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/words?limit=20&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words"],
+					"query": [
+						{
+							"key": "limit",
+							"value": "20"
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						},
+						{
+							"key": "filter",
+							"value": "",
+							"description": "Optional filter",
+							"disabled": true
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Get Word by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/words/1760640623005",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words", "1760640623005"]
+				}
+			}
+		},
+		{
+			"name": "Add New Word",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"arabic\": \"كتاب\",\n    \"english\": \"book\",\n    \"phonetic\": \"kitab\",\n    \"root\": \"كتب\",\n    \"partOfSpeech\": \"noun\",\n    \"examples\": [\n        \"هذا كتاب جميل - This is a beautiful book\",\n        \"قرأت الكتاب - I read the book\"\n    ],\n    \"soundFile\": \"kitab.mp3\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/words",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words"]
+				}
+			}
+		},
+		{
+			"name": "Update Word",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"arabic\": \"مرحبا\",\n    \"english\": \"hello, welcome\",\n    \"phonetic\": \"marhaban\",\n    \"root\": \"رحب\",\n    \"partOfSpeech\": \"interjection\",\n    \"examples\": [\n        \"مرحبا بك - welcome to you\",\n        \"مرحبا وأهلا - hello and welcome\"\n    ],\n    \"soundFile\": \"marhaba.mp3\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/words/1760640623005",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words", "1760640623005"]
+				}
+			}
+		},
+		{
+			"name": "Delete Word",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/words/1760640623005",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words", "1760640623005"]
+				}
+			}
+		},
+		{
+			"name": "Bulk Import Words",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"words\": [\n        {\n            \"arabic\": \"بيت\",\n            \"english\": \"house\",\n            \"phonetic\": \"bayt\",\n            \"root\": \"بيت\",\n            \"partOfSpeech\": \"noun\",\n            \"examples\": [\"البيت كبير - The house is big\"]\n        },\n        {\n            \"arabic\": \"شكرا\",\n            \"english\": \"thank you\",\n            \"phonetic\": \"shukran\",\n            \"root\": \"شكر\",\n            \"partOfSpeech\": \"interjection\",\n            \"examples\": [\"شكرا لك - thank you to you\"]\n        },\n        {\n            \"arabic\": \"ماء\",\n            \"english\": \"water\",\n            \"phonetic\": \"maa\",\n            \"root\": \"موه\",\n            \"partOfSpeech\": \"noun\",\n            \"examples\": [\"أريد ماء - I want water\"]\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/words/bulk",
+					"host": ["{{base_url}}"],
+					"path": ["api", "words", "bulk"]
+				}
+			}
+		},
+		{
+			"name": "Get Sound File",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/media/1000051.mp3",
+					"host": ["{{base_url}}"],
+					"path": ["api", "media", "1000051.mp3"]
+				}
+			}
+		},
+		{
+			"name": "Upload Sound File",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "sound",
+							"type": "file",
+							"src": "",
+							"description": "Select an audio file to upload"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/upload/sound",
+					"host": ["{{base_url}}"],
+					"path": ["api", "upload", "sound"]
+				}
+			}
+		},
+		{
+			"name": "Advanced Search with Filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/search?q=كتاب&filter=partOfSpeech = 'noun'&limit=10",
+					"host": ["{{base_url}}"],
+					"path": ["api", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "كتاب"
+						},
+						{
+							"key": "filter",
+							"value": "partOfSpeech = 'noun'"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Search by Root",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/search?q=&filter=root = 'كتب'&limit=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": ""
+						},
+						{
+							"key": "filter",
+							"value": "root = 'كتب'"
+						},
+						{
+							"key": "limit",
+							"value": "20"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Partial Arabic Search",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/search?q=مرح&limit=10",
+					"host": ["{{base_url}}"],
+					"path": ["api", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "مرح",
+							"description": "Partial search should match مرحبا"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V2 Unified Search (English)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v2/search?q=book&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v2", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "book",
+							"description": "Search query (English or Arabic) - automatically detects language"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						},
+						{
+							"key": "filter",
+							"value": "",
+							"description": "Optional filter (e.g., partOfSpeech = 'noun')",
+							"disabled": true
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V2 Unified Search (Arabic)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v2/search?q=كتاب&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v2", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "كتاب",
+							"description": "Arabic search query - automatically detects language"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V2 Unified Search (Phonetic)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v2/search?q=kalb&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v2", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "kalb",
+							"description": "Phonetic search query - finds both English and Arabic words"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V2 Unified Search with Filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v2/search?q=dog&filter=partOfSpeech = 'noun'&limit=10",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v2", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "dog",
+							"description": "Search query"
+						},
+						{
+							"key": "filter",
+							"value": "partOfSpeech = 'noun'",
+							"description": "Filter by part of speech"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V2 Unified Search - All Related Words",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v2/search?q=campaign&limit=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v2", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "campaign",
+							"description": "Search to see all related English and Arabic words"
+						},
+						{
+							"key": "limit",
+							"value": "20",
+							"description": "Higher limit to see more related words"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V3 Unified Search (English)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/search?q=dog&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "dog",
+							"description": "Search query (English or Arabic) - automatically detects language"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V3 Unified Search (Arabic)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/search?q=كـَلب&limit=10&offset=0",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "كـَلب",
+							"description": "Arabic search query - automatically detects language"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V3 Get Word by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241"]
+				}
+			}
+		},
+		{
+			"name": "V3 Create New Word",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"english\": \"cat\",\n    \"arabic\": \"قط\",\n    \"phonetic\": \"qit\",\n    \"partOfSpeech\": \"noun\",\n    \"language\": \"English\",\n    \"forms\": [\n        {\n            \"pr\": \"cat\",\n            \"tr\": \"cat\",\n            \"form\": \"s\",\n            \"sound_id\": \"3001\"\n        }\n    ],\n    \"notes\": \"A small domesticated carnivorous mammal\",\n    \"thesaurus\": \"environment: animals\",\n    \"usage\": \"daily\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words"]
+				}
+			}
+		},
+		{
+			"name": "V3 Update Word",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"english\": \"updated cat\",\n    \"phonetic\": \"updated qit\",\n    \"notes\": \"Updated description for the cat\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241"]
+				}
+			}
+		},
+		{
+			"name": "V3 Delete Word",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241"]
+				}
+			}
+		},
+		{
+			"name": "V3 Get All Words",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/words?limit=20&offset=0&language=English",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words"],
+					"query": [
+						{
+							"key": "limit",
+							"value": "20",
+							"description": "Maximum results to return"
+						},
+						{
+							"key": "offset",
+							"value": "0",
+							"description": "Number of results to skip"
+						},
+						{
+							"key": "language",
+							"value": "English",
+							"description": "Filter by language (English or Arabic)",
+							"disabled": true
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V3 Link Words",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"targetId\": \"3242\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241/link",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241", "link"]
+				}
+			}
+		},
+		{
+			"name": "V3 Unlink Words",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"targetId\": \"3242\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241/unlink",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241", "unlink"]
+				}
+			}
+		},
+		{
+			"name": "V3 Add Picture to Word",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pictureUrl\": \"https://example.com/dog-image.jpg\",\n    \"pictureAlt\": \"A friendly dog\",\n    \"pictureCaption\": \"A domestic dog, man's best friend\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241/picture",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241", "picture"]
+				}
+			}
+		},
+		{
+			"name": "V3 Update Picture",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pictureUrl\": \"https://example.com/better-dog-image.jpg\",\n    \"pictureAlt\": \"A very friendly dog\",\n    \"pictureCaption\": \"Updated: A domestic dog, man's best friend\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241/picture",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241", "picture"]
+				}
+			}
+		},
+		{
+			"name": "V3 Remove Picture",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/words/3241/picture",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "words", "3241", "picture"]
+				}
+			}
+		},
+		{
+			"name": "V3 Search with Filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/search?q=book&filter=partOfSpeech = 'noun'&limit=10",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "book",
+							"description": "Search query"
+						},
+						{
+							"key": "filter",
+							"value": "partOfSpeech = 'noun'",
+							"description": "Filter by part of speech"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "V3 Search - All Related Words",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v3/search?q=campaign&limit=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "v3", "search"],
+					"query": [
+						{
+							"key": "q",
+							"value": "campaign",
+							"description": "Search to see all related English and Arabic words"
+						},
+						{
+							"key": "limit",
+							"value": "20",
+							"description": "Higher limit to see more related words"
+						}
+					]
+				}
+			}
+		}
+	]
+}

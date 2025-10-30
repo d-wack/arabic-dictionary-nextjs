@@ -1,0 +1,90 @@
+/**
+ * Arabic Dictionary Component Styles
+ * Core styles for the dictionary component
+ * 
+ * Note: This file uses standard CSS instead of @apply to ensure
+ * compatibility with all Tailwind CSS versions
+ */
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animation classes */
+.dict-entry-animate {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.dict-results-animate > * {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* Custom hover effects */
+.dict-entry-hover {
+  transition: transform 0.2s ease-in-out;
+}
+
+.dict-entry-hover:hover {
+  transform: scale(1.01);
+}
+
+/* RTL support for Arabic text */
+.dict-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Dark mode specific overrides */
+@media (prefers-color-scheme: dark) {
+  .dict-container {
+    color-scheme: dark;
+  }
+}
+
+/* Print styles */
+@media print {
+  .dict-search-bar,
+  .dict-pagination,
+  .dict-entry-audio,
+  .no-print {
+    display: none !important;
+  }
+  
+  .dict-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Loading spinner */
+.dict-spinner {
+  animation: spin 1s linear infinite;
+}
